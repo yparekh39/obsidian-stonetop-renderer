@@ -39,11 +39,26 @@ const context = await esbuild.context({
 	treeShaking: true,
 	outfile: 'main.js',
 	minify: prod,
+	loader: { '.png': 'dataurl' },
+});
+
+// Fonts and images are inlined so the plugin only needs main.js + styles.css.
+const cssContext = await esbuild.context({
+	entryPoints: ['src/styles.css'],
+	bundle: true,
+	logLevel: 'info',
+	outfile: 'styles.css',
+	minify: prod,
+	loader: {
+		'.png': 'dataurl',
+		'.ttf': 'dataurl',
+		'.otf': 'dataurl',
+	},
 });
 
 if (prod) {
-	await context.rebuild();
+	await Promise.all([context.rebuild(), cssContext.rebuild()]);
 	process.exit(0);
 } else {
-	await context.watch();
+	await Promise.all([context.watch(), cssContext.watch()]);
 }

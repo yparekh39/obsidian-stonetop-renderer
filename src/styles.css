@@ -1,0 +1,476 @@
+/*
+ * Source stylesheet. `npm run build` bundles this (with fonts and images
+ * inlined as data URLs) into the plugin's root styles.css.
+ *
+ * Adapted from https://github.com/pricecomstock/stonetop-generator
+ * (src/styles.postcss and src/md-render.postcss), scoped to code block output.
+ */
+
+@font-face {
+	font-family: 'Libre Caslon Text';
+	font-weight: 400 700;
+	src: url('../assets/fonts/LibreCaslonText-Variable.ttf');
+}
+@font-face {
+	font-family: 'Libre Caslon Text';
+	font-weight: 400 700;
+	font-style: italic;
+	src: url('../assets/fonts/LibreCaslonText-Italic-Variable.ttf');
+}
+@font-face {
+	font-family: 'Avara';
+	src: url('../assets/fonts/Avara.otf');
+}
+@font-face {
+	font-family: 'Avara';
+	font-style: italic;
+	src: url('../assets/fonts/Avara-italic.otf');
+}
+@font-face {
+	font-family: 'FellTypeSC Roman';
+	src: url('../assets/fonts/Historical FellTypeSC Roman.otf');
+}
+@font-face {
+	font-family: 'Fantasque Sans Mono';
+	src: url('../assets/fonts/fantasquesansmono-regular.otf');
+}
+@font-face {
+	font-family: 'Fantasque Sans Mono';
+	font-style: italic;
+	src: url('../assets/fonts/fantasquesansmono-italic.otf');
+}
+@font-face {
+	font-family: 'Fantasque Sans Mono';
+	font-weight: 700;
+	src: url('../assets/fonts/fantasquesansmono-bold.otf');
+}
+@font-face {
+	font-family: 'Fantasque Sans Mono';
+	font-style: italic;
+	font-weight: 700;
+	src: url('../assets/fonts/fantasquesansmono-bolditalic.otf');
+}
+
+/* ---- Container: a "paper" card that ignores the active Obsidian theme ---- */
+
+.stonetop-render.md-render {
+	--stonetop-font-size: 16px;
+	--stonetop-max-width: 40em;
+
+	box-sizing: border-box;
+	max-width: var(--stonetop-max-width);
+	margin: 0 auto;
+	padding: 1.5em;
+	font-size: var(--stonetop-font-size);
+	font-family: 'Libre Caslon Text', serif;
+	/* Upstream relies on the browser default, not Obsidian's --line-height-normal */
+	line-height: normal;
+	color: black;
+	background: white;
+	border: 1px dotted black;
+	letter-spacing: -0.006em;
+	text-rendering: optimizeSpeed;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+	user-select: text;
+}
+
+/* Clearfix for floated stat frames */
+.stonetop-render.md-render::after {
+	content: '';
+	display: table;
+	clear: both;
+}
+
+/* ---- Reset (from styles.postcss) ---- */
+
+.stonetop-render.md-render *,
+.stonetop-render.md-render *::before,
+.stonetop-render.md-render *::after {
+	box-sizing: border-box;
+}
+
+.stonetop-render.md-render h1,
+.stonetop-render.md-render h2,
+.stonetop-render.md-render h3,
+.stonetop-render.md-render h4,
+.stonetop-render.md-render p,
+.stonetop-render.md-render figure,
+.stonetop-render.md-render blockquote,
+.stonetop-render.md-render dl,
+.stonetop-render.md-render dd {
+	margin: 0;
+}
+
+.stonetop-render.md-render img {
+	max-width: 100%;
+	display: block;
+}
+
+.stonetop-render.md-render p {
+	line-height: 1.15em;
+}
+
+.stonetop-render.md-render h1,
+.stonetop-render.md-render h2,
+.stonetop-render.md-render h3,
+.stonetop-render.md-render h4,
+.stonetop-render.md-render h5,
+.stonetop-render.md-render h6 {
+	font-family: 'Avara', serif;
+	color: inherit;
+	font-variant: normal;
+	letter-spacing: inherit;
+	line-height: normal;
+	font-weight: bold;
+}
+
+.stonetop-render.md-render pre,
+.stonetop-render.md-render code {
+	font-family: 'Fantasque Sans Mono', Courier, monospace;
+	color: inherit;
+	background: transparent;
+}
+
+.stonetop-render.md-render strong,
+.stonetop-render.md-render em {
+	color: inherit;
+}
+
+/* ---- md-render.postcss ---- */
+
+.stonetop-render.md-render svg {
+	overflow: visible;
+}
+
+.stonetop-render.md-render img {
+	margin: 1em auto;
+}
+
+.stonetop-render.md-render p {
+	margin-top: 0.25em;
+	margin-bottom: 0;
+	line-height: 1.15em;
+}
+.stonetop-render.md-render p + p {
+	margin-top: 0.69em;
+}
+
+.stonetop-render.md-render ul {
+	list-style-type: none;
+	padding-left: 0;
+	padding-inline-start: 0;
+	margin: 0.5em 0;
+}
+/* Obsidian adds --list-spacing padding, which offsets text from the background bullet */
+.stonetop-render.md-render li {
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+.stonetop-render.md-render ul li {
+	padding-left: 2em;
+	background-image: url('../assets/img/spiral-bullet.png');
+	background-position: 0 0.1em;
+	background-size: 0.6em;
+	background-repeat: no-repeat;
+}
+.stonetop-render.md-render ul li::marker {
+	content: none;
+}
+
+.stonetop-render.md-render li.question {
+	list-style-type: none;
+	padding-left: 2em;
+	background-image: url('../assets/img/spiral-pointy.png');
+	background-position: 0 0.1em;
+	background-size: 0.9em;
+	background-repeat: no-repeat;
+}
+.stonetop-render.md-render li.question::marker {
+	content: none;
+}
+
+/* h1 is pretending to be a title */
+.stonetop-render.md-render h1 {
+	text-align: center;
+	font-size: 1.5em;
+	margin-bottom: -0.15em;
+}
+
+/* h2 is the small back title on major arcana "mysteries of ..." */
+.stonetop-render.md-render h2 {
+	text-align: center;
+	font-size: 1em;
+	margin-bottom: 0;
+}
+
+/* h3 is the big section headers */
+.stonetop-render.md-render h3 {
+	border-top: 0.125em solid black;
+	border-bottom: 0.05em solid black;
+	margin: 0.5em 0 0.5em 0;
+	padding: 0.4em 0 0.15em 0;
+	font-size: 1.35em;
+}
+
+.stonetop-render.md-render h4 {
+	padding: 0.5em 0 0.25em 0;
+	font-size: 1.1em;
+	border-top: 0.125em solid black;
+	border-bottom: 0.05em solid black;
+}
+
+.stonetop-render.md-render h5 {
+	font-size: 1em;
+}
+
+.stonetop-render.md-render h4,
+.stonetop-render.md-render h5 {
+	font-family: 'Libre Caslon Text', serif;
+	font-weight: bold;
+	text-transform: uppercase;
+	word-spacing: 0.05em;
+	margin: 0;
+}
+
+/* Moves with hold have the bubbles to the right */
+.stonetop-render.md-render h4 span.progress,
+.stonetop-render.md-render h5 span.progress {
+	float: right;
+}
+
+.stonetop-render.md-render h6 {
+	font-family: 'Avara', serif;
+	font-weight: bold;
+	font-size: 1em;
+	margin: 0;
+}
+.stonetop-render.md-render h6 + p {
+	margin-top: 0;
+}
+
+.stonetop-render.md-render blockquote {
+	padding: 0.5em;
+	margin: 0.5em 0;
+	border: 0.125em dotted black;
+	background: transparent;
+	color: inherit;
+	font-style: normal;
+}
+
+.stonetop-render.md-render table {
+	width: 100%;
+	margin-top: 0.5em;
+	border-collapse: collapse;
+	border: none;
+}
+
+.stonetop-render.md-render th,
+.stonetop-render.md-render td {
+	border: none;
+	background: transparent;
+	color: inherit;
+	padding: 0;
+}
+
+.stonetop-render.md-render tr,
+.stonetop-render.md-render tr:nth-child(odd),
+.stonetop-render.md-render tr:nth-child(even) {
+	background: transparent;
+}
+
+.stonetop-render.md-render table th.numeric-header {
+	font-family: 'Libre Caslon Text', serif;
+	font-weight: bold;
+	font-size: 0.9em;
+	vertical-align: bottom;
+	width: 1px;
+	white-space: nowrap;
+}
+
+.stonetop-render.md-render table th:not(.numeric-header) {
+	padding-bottom: 0.15em;
+}
+
+.stonetop-render.md-render thead {
+	border-top: 0.125em solid black;
+	border-bottom: 0.125em dotted black;
+}
+
+.stonetop-render.md-render th {
+	border-spacing: 0;
+	line-height: 0.875em;
+	padding-bottom: 0.1em;
+	font-size: 1.25em;
+	font-weight: normal;
+	text-transform: lowercase;
+	text-align: left;
+	font-family: 'FellTypeSC Roman', serif;
+}
+
+.stonetop-render.md-render tr:first-child td {
+	padding-top: 0.75em;
+}
+.stonetop-render.md-render td {
+	padding-top: 0.25em;
+	min-width: 2.5em;
+}
+
+.stonetop-render.md-render hr {
+	margin: 0.63em 0;
+	border: none;
+	border-top: 0.125em dotted black;
+	background: none;
+	height: 0;
+}
+
+.stonetop-render.md-render a {
+	color: black;
+}
+
+.stonetop-render.md-render span.load {
+	font-size: 1.3em;
+	vertical-align: middle;
+	/* Use whatever the rest of the line is */
+	line-height: 0;
+}
+
+.stonetop-render.md-render div.tags {
+	text-align: center;
+	margin-bottom: 0.5em;
+	font-size: 1em;
+	font-style: italic;
+}
+
+.stonetop-render.md-render .center {
+	text-align: center;
+}
+
+.stonetop-render.md-render .progress {
+	align-items: center;
+	gap: 0.1em;
+}
+.stonetop-render.md-render div.progress {
+	display: flex;
+	justify-content: center;
+	font-size: 1.25em;
+	margin-top: 0.5em;
+	margin-bottom: 0.6em;
+}
+.stonetop-render.md-render span.progress {
+	display: inline-flex;
+}
+
+.stonetop-render.md-render .circle {
+	display: inline-block;
+	inline-size: 0.8em;
+	aspect-ratio: 1/1;
+	flex: none;
+	stroke-width: 1.4;
+}
+.stonetop-render.md-render .dotted {
+	stroke-dasharray: 0 2.5;
+}
+
+.stonetop-render.md-render .mark {
+	text-align: center;
+}
+.stonetop-render.md-render .mark .bubbles {
+	display: inline-flex;
+	gap: 0.1em;
+	position: relative;
+	bottom: -0.05em;
+}
+
+.stonetop-render.md-render .pseudo-list {
+	margin-left: 1.7em;
+	text-indent: -1.7em;
+}
+.stonetop-render.md-render .pseudo-list p {
+	margin-top: 0.15em;
+}
+
+.stonetop-render.md-render .checkboxes {
+	font-size: 0.8em;
+	-webkit-text-stroke: 0.075em;
+	letter-spacing: 0.05em;
+	vertical-align: baseline;
+	position: relative;
+	bottom: 0.05em;
+	margin-right: 1em;
+}
+
+.stonetop-render.md-render .checkboxes.inline-choice {
+	margin-left: 0.5em;
+	margin-right: 0.25em;
+}
+
+.stonetop-render.md-render .monster-move {
+	margin-left: 1.7em;
+	text-indent: -1.7em;
+}
+
+.stonetop-render.md-render .mm-bullet {
+	margin-right: 0.8em;
+}
+
+.stonetop-render.md-render .indented {
+	margin-left: 1.95em;
+}
+
+.stonetop-render.md-render .blank {
+	height: 1em;
+	margin: 0;
+}
+
+.stonetop-render.md-render .monster img {
+	aspect-ratio: 1/1;
+	height: 2em;
+	width: auto;
+	float: left;
+	margin: 0 0.5em 0 0;
+}
+
+.stonetop-render.md-render div.statframe {
+	float: right;
+	display: inline-flex;
+	position: relative;
+	background: url('../assets/img/statframe.png') no-repeat;
+	aspect-ratio: 3/2;
+	height: 3em;
+	background-size: contain;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	/* Room for note */
+	margin-bottom: 1em;
+	margin-top: 0.5em;
+	margin-right: 0.25em;
+}
+
+.stonetop-render.md-render div.statframe .name {
+	font-size: 0.9em;
+	font-weight: bold;
+	text-align: center;
+	background-color: white;
+	padding: 0 0.2em;
+	position: absolute;
+	top: -0.4em;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+.stonetop-render.md-render div.statframe .value {
+	text-align: center;
+	font-size: 1.5em;
+	font-weight: normal;
+	/* just compensating for font baseline */
+	padding-top: 0.25em;
+}
+
+.stonetop-render.md-render div.statframe .note {
+	font-size: 0.75em;
+	position: absolute;
+	bottom: -1.25em;
+}
